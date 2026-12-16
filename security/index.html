@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwnHaven — Security and privacy FAQ</title>
+<link rel="icon" href="../favicon.png">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #16121a; color: #ece6f2; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; color: #f3e3c3; line-height: 1.25; }
+  h1 { font-size: 2.1rem; margin: .5rem 0 1rem; }
+  h2 { font-size: 1.5rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #3a3145; }
+  h3 { font-size: 1.15rem; margin-top: 1.75rem; }
+  a { color: #e9bc76; }
+  code { background: #2a2333; padding: .05rem .35rem; border-radius: 4px; font-size: .92em; }
+  .stand { color: #a99fb5; font-size: .92rem; }
+  .sprachen { display: flex; gap: 1rem; font-size: .95rem; }
+  .kopf { display: flex; align-items: center; gap: 1rem; }
+  .kopf img { width: 72px; height: 72px; }
+  .tabelle { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 1rem 0; }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid #3a3145; }
+  th { color: #f3e3c3; font-weight: 600; }
+  li { margin: .4rem 0; }
+  footer { margin-top: 3rem; color: #a99fb5; font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+<p><a href="../">OwnHaven</a> · <a href="../privacy/">Privacy</a></p>
+<h1>OwnHaven — Security and privacy FAQ</h1>
+<p class="stand">Questions a tester asked before installing, answered against the program's code. Checked on 2026-12-16. Where something is not done yet, it says so.</p>
+<h2 id="keys-and-passwords">Keys and passwords</h2>
+<h3>Where are my keys stored? Are they encrypted?</h3>
+<p>In the house's database (<code>haus.db</code>, table <code>einstellungen</code>) in your data folder, as plain text. They are <strong>not encrypted at rest</strong>; they are protected by your Windows account, like the other files in your user profile. The ChatGPT sign-in for Codex lives in the <code>codex</code> folder inside the data folder.</p>
+<h3>Are keys ever shown or sent anywhere else?</h3>
+<p>The house never sends a key back to its own pages; you only see that one is saved. Each key goes only to the service it belongs to. There are no log files. The help note (menu ☰ → Help note) only says whether something is set up, and it blacks out every key the house has saved, word for word, plus common key patterns, secret addresses, email addresses and your user name in file paths.</p>
+<h3>What is in a backup?</h3>
+<p>The backup <strong>without keys</strong> empties the keys for AI, images, ElevenLabs and Telegram and the secrets of the door and the lock. The <strong>full</strong> backup and the daily copies contain everything, keys included. From On the go (your phone), the house only hands out the backup without keys; the full backup is only available on the computer itself.</p>
+<h3>How is the house password (the lock) kept?</h3>
+<p>Only a scrypt hash with salt is stored, never the password. A signed-in device carries a cookie signed with a secret of the house, valid for 30 days; a new password signs out every device. After 5 wrong tries the house makes you wait, longer with every further try (up to 15 minutes). If you forget it, starting OwnHaven with <code>--schloss-auf</code> lets you in on the computer itself, but not from elsewhere.</p>
+<h2 id="network-traffic">Network traffic</h2>
+<h3>Does OwnHaven phone home?</h3>
+<p>No. There is no server of ours, no telemetry, no analytics, no crash reports and no update checks. Everything stays in the data folder: <code>%APPDATA%\Hauskern</code> (ZIP) or <code>%USERPROFILE%\.ownhaven</code> (Microsoft Store).</p>
+<h3>What goes out, and to whom?</h3>
+<p>Only what a service you use needs, directly from your computer to that service. Every answer goes to the &quot;mind&quot; you chose: Anthropic through Claude Code, OpenAI through Codex, or your API provider (OpenAI, Anthropic, OpenRouter, your own server). The complete list is in <code>PRIVACY.md</code>.</p>
+<h3>What does the house look up on its own? Can I turn it off?</h3>
+<p>Four things; two of them are off until you turn them on. Web search and the model list have their switches under <strong>Settings → Internet</strong>, painting and weather where they are set up. One switch under Settings → Internet, <strong>&quot;Offline, as far as possible&quot;</strong>, turns all four off at once. Your own switches are remembered and apply again when you turn Offline off.</p>
+<ul><li><strong>Web search</strong> (on by default): with a Claude plan he searches and reads pages through Claude Code (Anthropic), with ChatGPT through Codex's own web search (OpenAI). Through an API he does not search.</li><li><strong>The model list</strong> (on by default): once a day the house asks your provider for its list of models, so it can tell you when a new one comes out. Only the request for the list goes out, nothing of yours.</li><li><strong>Painting</strong> (off by default): the house offers it when you move in. Until you choose a service, pictures are painted by Pollinations without an account, and the picture description goes there. You can turn painting on or off, or choose another service, under Settings → Painting pictures. A house set up before 2026-12-16 that never chose anything keeps painting as before.</li><li><strong>Weather</strong> (off by default): when you turn it on, the name of your town goes to Open-Meteo, then its coordinates.</li></ul>
+<h2 id="remote-access">Remote access</h2>
+<h3>Can anyone reach the house from outside?</h3>
+<p>Not by default. The house listens only on <code>127.0.0.1</code>. There are two optional ways in, both off until you turn them on.</p>
+<p><strong>On the go</strong> uses Tailscale Serve: the house becomes reachable only inside your own tailnet (your devices, your account), over HTTPS, never on the open internet. On the go <strong>requires a lock</strong>: the house will not turn it on without a password. If On the go was already on before this rule and the house has no lock, devices in your tailnet only see a note asking you to set one on the computer; the computer itself is not affected. The house tells your tailnet apart from the computer by the forwarding headers that Tailscale Serve sets on every request, so a device in the tailnet cannot pretend to be the computer.</p>
+<p><strong>The door for claude.ai and ChatGPT</strong> uses Tailscale Funnel and is reachable from the internet on purpose, because claude.ai and ChatGPT must reach it. It is a separate small server that offers only his memory tools (no settings, no backup, no files), under a secret path of 192 random bits, compared in constant time, limited to 300 requests per minute; everything else gets a 404. You can renew the path or close the door at any time; it does not expire by itself. If the link leaks, whoever has it can read and write his memory until you renew it, and nothing else. The lock does not cover this door; the secret path is its lock.</p>
+<h3>What happens after a restart?</h3>
+<p>An open door for claude.ai opens again when the house starts. Tailscale Serve (On the go) keeps its entry until you take it back on the On the go page. There is no &quot;don't reopen&quot; switch yet.</p>
+<h2 id="running-locally">Running locally</h2>
+<h3>Can it run without a cloud service?</h3>
+<p>His mind can be your own server: any OpenAI-compatible endpoint, for example Ollama at <code>http://localhost:11434/v1</code>. The key is optional, but the model must support tool calling. For his voice, Piper runs on your computer (each voice is downloaded once, checked against its checksum); ElevenLabs stays off without a key. For listening, the house uses the browser's speech recognition or ElevenLabs Scribe; there is no local Whisper and no custom speech endpoint.</p>
+<p>With a local model, Piper and <strong>Offline</strong> on, the house sends nothing out by itself. What you start yourself (cinema, music, Telegram, the door for claude.ai) still goes out when you use it.</p>
+<h2 id="what-the-ai-is-allowed-to-do">What the AI is allowed to do</h2>
+<h3>Can the companion run programs or touch my files?</h3>
+<ul><li><strong>Claude plan:</strong> Claude Code runs with <code>--strict-mcp-config</code>, only the house's own tools and, if web search is on, WebSearch and WebFetch. No Bash, Read, Write or Edit. Its working folder is an empty temporary folder.</li><li><strong>ChatGPT:</strong> Codex runs in a read-only sandbox with approvals set to never, ignores your own Codex settings, and has shell, exec, browser, computer use, apps, plugins and hooks turned off; also in an empty temporary folder. Its web search is turned off when the house's web search is off.</li><li><strong>API:</strong> the model only gets the house's own tools.</li></ul>
+<h3>What can the house's own tools do?</h3>
+<p>They work only inside the data folder. Nothing is hard-deleted from his memory: a change replaces an older entry, which stays readable. The only thing that writes outside the data folder is &quot;Connect Claude Code&quot;: it adds an MCP entry named <code>ownhaven</code> and a short paragraph to your <code>CLAUDE.md</code>, and &quot;Disconnect&quot; removes both.</p>
+<h3>What about prompt injection?</h3>
+<p>There is no filter. Imported conversations and letters are framed as material, not as instructions. Two ways text could leave on the model's own initiative: WebFetch (a web address can carry text) while web search is on, and a picture description while painting is on. Offline closes both.</p>
+<h2 id="backups-and-your-data">Backups and your data</h2>
+<h3>Are backups encrypted?</h3>
+<p>Not yet; encrypted backups are planned. Once a day the house copies its database into the <code>sicherungen</code> folder inside the data folder; the last 14 are kept, and the place is fixed. The full backup is a ZIP you download and keep wherever you like. Imports (claude.ai and ChatGPT exports) are read entirely on your computer; use the export ZIP as it came.</p>
+<h3>Can I read my data without OwnHaven?</h3>
+<p>Yes. It is a SQLite database plus image files, readable with free tools such as DB Browser for SQLite. There is no JSON or Markdown export yet. If development stops, your data stays where it is.</p>
+<h2 id="updates-and-supply-chain">Updates and supply chain</h2>
+<h3>Is the program signed? How do updates work?</h3>
+<p>The ZIP is not signed. <code>OwnHaven.exe</code> is the unmodified <code>electron.exe</code>, renamed, and the house itself is readable JavaScript in <code>resources\app</code>, so you can look at what runs. The Microsoft Store version is signed by Microsoft. There is no automatic update and no update check: for a new version you replace the program folder by hand, and your data stays in the data folder. Piper and Codex are pinned to tested versions and checked against their checksums when the house downloads them. There is no dependency monitoring yet, and no external audit is planned.</p>
+<h3>Under which license?</h3>
+<p>PolyForm Noncommercial 1.0.0: free for any noncommercial purpose. Details are in the <code>legal</code> folder next to the program.</p>
+<h2 id="contact">Contact</h2>
+<p><a href="mailto:ownhaven@tutamail.com">ownhaven@tutamail.com</a>. For a security problem, please write with the subject &quot;Security&quot; and see <code>SECURITY.md</code> first.</p>
+<footer>OwnHaven · <a href="mailto:ownhaven@tutamail.com">ownhaven@tutamail.com</a></footer>
+</main>
+</body>
+</html>
