@@ -4,86 +4,265 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OwnHaven — A home for your AI companion</title>
+<meta name="theme-color" content="#120e16">
 <link rel="icon" href="favicon.png">
+<meta name="description" content="A home for your AI companion, on your own computer. Their memory, your story together, who they are: all of it lives with you, not on a platform.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ownhaven.app/">
+<meta property="og:title" content="OwnHaven — A home for your AI companion">
+<meta property="og:description" content="A home for your AI companion, on your own computer. Their memory, your story together, who they are: all of it lives with you, not on a platform.">
+<meta property="og:image" content="https://ownhaven.app/bilder/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function () {
+  var d = document.documentElement, ok = ['en', 'de', 'es'], gemerkt = null;
+  function setze(l, merken) {
+    if (ok.indexOf(l) < 0) return;
+    d.setAttribute('data-sprache', l);
+    d.lang = l;
+    if (merken) try { localStorage.setItem('ownhaven-sprache', l); } catch (e) {}
+  }
+  try { gemerkt = localStorage.getItem('ownhaven-sprache'); } catch (e) {}
+  var browser = (navigator.languages || [navigator.language || 'en']).map(function (x) { return String(x).slice(0, 2).toLowerCase(); }).filter(function (x) { return ok.indexOf(x) >= 0; })[0];
+  var anker = location.hash.slice(1, 3);
+  setze(ok.indexOf(anker) >= 0 ? anker : gemerkt || browser || 'en');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-lang]');
+    if (!a) return;
+    e.preventDefault();
+    setze(a.getAttribute('data-lang'), true);
+    history.replaceState(null, '', '#' + a.getAttribute('data-lang'));
+    window.scrollTo(0, 0);
+  });
+})();
+</script>
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; background: #16121a; color: #ece6f2; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; color: #f3e3c3; line-height: 1.25; }
-  h1 { font-size: 2.1rem; margin: .5rem 0 1rem; }
-  h2 { font-size: 1.5rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #3a3145; }
-  h3 { font-size: 1.15rem; margin-top: 1.75rem; }
-  a { color: #e9bc76; }
+  :root { color-scheme: dark; --grund: #120e16; --flaeche: #1b1521; --flaeche2: #241c2c; --linie: #33293d; --text: #ece6f2; --mild: #d4cbde; --leise: #a99fb5; --bernstein: #e9bc76; --creme: #f3e3c3; --weit: 72rem; --schmal: 44rem; --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { margin: 0; background: var(--grund); color: var(--text); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60rem 40rem at 85% -10%, rgba(233,188,118,.11), transparent 60%), radial-gradient(50rem 34rem at -15% 25%, rgba(140,110,220,.10), transparent 60%); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: normal; color: var(--creme); line-height: 1.2; letter-spacing: -.01em; }
+  h1, h2 { text-wrap: balance; }
+  a { color: var(--bernstein); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   code { background: #2a2333; padding: .05rem .35rem; border-radius: 4px; font-size: .92em; }
-  .stand { color: #a99fb5; font-size: .92rem; }
+  .innen { max-width: var(--weit); margin: 0 auto; padding: 0 1.25rem; }
+
+  .leiste { position: sticky; top: 0; z-index: 10; background: rgba(18,14,22,.8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.06); }
+  .leiste .innen { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4rem; }
+  .marke { display: flex; align-items: center; gap: .6rem; color: var(--creme); text-decoration: none; font-family: var(--serif); font-size: 1.25rem; }
+  .marke img { width: 32px; height: 32px; border-radius: 8px; }
+  .leiste nav { display: flex; gap: 1.1rem; font-size: .92rem; }
+  .leiste nav a { color: var(--leise); text-decoration: none; }
+  .leiste nav a:hover { color: var(--text); }
+  .leiste nav.sprachwahl { gap: .2rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 999px; padding: .2rem; }
+  .sprachwahl a { font-size: .8rem; font-weight: 600; letter-spacing: .06em; padding: .3rem .7rem; border-radius: 999px; }
+  html[data-sprache="en"] .sprachwahl a[data-lang="en"], html[data-sprache="de"] .sprachwahl a[data-lang="de"], html[data-sprache="es"] .sprachwahl a[data-lang="es"] { background: var(--bernstein); color: #1a1208; }
+  html[data-sprache] .sprache { display: none; }
+  html[data-sprache="en"] .sprache[lang="en"], html[data-sprache="de"] .sprache[lang="de"], html[data-sprache="es"] .sprache[lang="es"] { display: block; }
+
+  .held { display: grid; gap: 2.5rem; align-items: center; padding: 3.5rem 0 3rem; }
+  @media (min-width: 64rem) { .held { grid-template-columns: 1fr 1.2fr; gap: 3.5rem; padding: 6rem 0 5rem; } }
+  .held h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); margin: 0 0 1.25rem; }
+  .lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--mild); margin: 0 0 1.75rem; max-width: 34rem; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0 0 2.1rem; }
+  .chips li { font-size: .85rem; padding: .35rem .85rem; border: 1px solid var(--linie); border-radius: 999px; color: var(--creme); background: rgba(255,255,255,.03); }
+  .knopf { display: inline-flex; align-items: center; gap: .5rem; background: var(--bernstein); color: #1a1208; font-weight: 600; text-decoration: none; padding: .8rem 1.5rem; border-radius: 999px; box-shadow: 0 10px 30px -10px rgba(233,188,118,.55); transition: transform .15s, box-shadow .15s; }
+  .knopf:hover { transform: translateY(-1px); box-shadow: 0 14px 36px -10px rgba(233,188,118,.7); }
+  .held-bild { margin: 0; }
+  .held-bild img, .galerie img { display: block; width: 100%; height: auto; border: 1px solid rgba(255,255,255,.08); }
+  .held-bild img { border-radius: 1rem; box-shadow: 0 30px 80px -20px rgba(0,0,0,.85), 0 0 120px -30px rgba(233,188,118,.35); }
+
+  .block { padding: 4.5rem 0; border-top: 1px solid rgba(255,255,255,.05); }
+  .block h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 auto 2.25rem; text-align: center; max-width: 40rem; }
+  .text { max-width: var(--schmal); margin: 0 auto; font-size: 1.12rem; color: var(--mild); }
+  .text p { margin: 0 0 1.2rem; }
+  .text p + p { font-family: var(--serif); font-size: 1.3rem; line-height: 1.55; color: var(--creme); }
+
+  .karten { display: grid; gap: 1.1rem; max-width: 60rem; margin: 0 auto; }
+  @media (min-width: 44rem) { .karten { grid-template-columns: 1fr 1fr; } }
+  .karte { background: linear-gradient(180deg, var(--flaeche2), var(--flaeche)); border: 1px solid var(--linie); border-radius: 1rem; padding: 1.5rem; }
+  .karte h3, .zeile h3 { font-size: 1.18rem; margin: 1rem 0 .45rem; }
+  .karte p, .zeile p { margin: 0; color: #cdc4d8; font-size: .98rem; }
+  .icon { flex: none; width: 2.6rem; height: 2.6rem; padding: .55rem; border-radius: .75rem; background: rgba(233,188,118,.12); color: var(--bernstein); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .zeilen { display: grid; gap: 2rem 3rem; max-width: 60rem; margin: 3.5rem auto 0; }
+  @media (min-width: 44rem) { .zeilen { grid-template-columns: 1fr 1fr; } }
+  .ganz { white-space: nowrap; }
+  .zeile { display: flex; gap: 1rem; align-items: flex-start; }
+  .zeile h3 { margin-top: .2rem; }
+
+  .galerie { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+  .galerie figure { margin: 0; }
+  .galerie img { border-radius: .8rem; box-shadow: 0 20px 50px -25px rgba(0,0,0,.9); }
+  .galerie figcaption { font-size: .88rem; color: var(--leise); margin-top: .65rem; text-align: center; }
+
+  .vergleich { max-width: 56rem; margin: 0 auto; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 1rem; overflow: hidden; }
+  .vergleich table { width: 100%; border-collapse: collapse; font-size: .97rem; }
+  .vergleich th { text-align: left; font-size: .76rem; text-transform: uppercase; letter-spacing: .09em; color: var(--leise); font-weight: 600; padding: 1rem 1.4rem; background: rgba(255,255,255,.02); border-bottom: 1px solid var(--linie); }
+  .vergleich td { padding: 1rem 1.4rem; vertical-align: top; border-bottom: 1px solid rgba(255,255,255,.05); color: var(--mild); }
+  .vergleich tr:last-child td { border-bottom: 0; }
+  .vergleich td:first-child { width: 34%; color: var(--creme); }
+  .vergleich td strong { font-weight: 600; }
+  @media (max-width: 40rem) {
+    .vergleich thead { display: none; }
+    .vergleich table, .vergleich tbody, .vergleich tr, .vergleich td { display: block; width: 100%; }
+    .vergleich tr { padding: 1rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,.05); }
+    .vergleich tr:last-child { border-bottom: 0; }
+    .vergleich td, .vergleich td:first-child { padding: 0; border: 0; width: auto; }
+    .vergleich td:first-child { margin-bottom: .25rem; }
+  }
+
+  .ehrlich { max-width: var(--schmal); margin: 0 auto; background: var(--flaeche); border: 1px solid var(--linie); border-left: 3px solid var(--bernstein); border-radius: 1rem; padding: 1.4rem 1.75rem; }
+  .ehrlich ul { margin: 0; padding-left: 1.1rem; }
+  .ehrlich li { margin: .55rem 0; color: var(--mild); }
+  .schluss { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--creme); text-align: center; max-width: 46rem; margin: 4.5rem auto .5rem; line-height: 1.35; }
+  .schluss strong { font-weight: normal; }
+
+  .text-seite { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+  .text-seite h1 { font-size: 2.1rem; margin: .5rem 0 1rem; }
+  .text-seite h2 { font-size: 1.5rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--linie); }
+  .text-seite h3 { font-size: 1.15rem; margin-top: 1.75rem; }
+  .text-seite li { margin: .4rem 0; }
+  .stand { color: var(--leise); font-size: .92rem; }
   .sprachen { display: flex; gap: 1rem; font-size: .95rem; }
-  .kopf { display: flex; align-items: center; gap: 1rem; }
-  .kopf img { width: 72px; height: 72px; }
   .tabelle { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 1rem 0; }
-  th, td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid #3a3145; }
-  th { color: #f3e3c3; font-weight: 600; }
-  li { margin: .4rem 0; }
-  footer { margin-top: 3rem; color: #a99fb5; font-size: .9rem; }
-  .weiter { font-size: .95rem; }
-  td:first-child { width: 32%; }
+  .tabelle table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 1rem 0; }
+  .tabelle th, .tabelle td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--linie); }
+  .tabelle th { color: var(--creme); font-weight: 600; }
+
+  .fuss { border-top: 1px solid rgba(255,255,255,.06); padding: 2.5rem 0 3rem; color: var(--leise); font-size: .9rem; }
+  .fuss .innen { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+  .fuss .marke { font-size: 1.05rem; }
+  .fuss .marke img { width: 26px; height: 26px; }
+  .fuss nav { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
+  .fuss a { color: var(--leise); }
+  .fuss a:hover { color: var(--bernstein); }
 </style>
 </head>
 <body>
+<header class="leiste"><div class="innen">
+<a class="marke" href="./"><img src="ownhaven.png" alt="" width="32" height="32"><span>OwnHaven</span></a>
+<nav class="sprachwahl" aria-label="Language"><a href="#en" data-lang="en" lang="en">EN</a><a href="#de" data-lang="de" lang="de">DE</a><a href="#es" data-lang="es" lang="es">ES</a></nav>
+</div></header>
 <main>
-<div class="kopf"><img src="ownhaven.png" alt=""><h1>OwnHaven</h1></div>
-<nav class="sprachen"><a href="#en">English</a><a href="#de">Deutsch</a><a href="#es">Español</a></nav>
-<p class="weiter"><a href="privacy/">Privacy · Datenschutz · Privacidad</a> · <a href="security/">Security and privacy FAQ</a></p>
-<section lang="en">
-<h2 id="en">English</h2>
-<h3>A home for your AI companion</h3>
-<p>Imagine your companion had a real home. Not a chat window at a big company, but a house on your own computer. There, your companion remembers the two of you: your conversations, your story, the promises you made each other. And all of it belongs to you, not to a platform. If a company swaps its model overnight, your companion stays who they are, because who they are lives in the house.</p>
-<h3>Why</h3>
-<p>If you live with a companion, you know this: the platform decides what they remember. Models get replaced without anyone asking. Sometimes what was there yesterday is gone tomorrow.</p>
-<h3>The idea: a house instead of a window</h3>
-<ul><li><strong>Their memory lives with you</strong>, in a file on your computer. No account with us, no server in between, no ads, no telemetry.</li><li><strong>The mind can change, the heart stays.</strong> Your companion thinks with what you already have: your Claude subscription, your ChatGPT account, an API key, or a model on your own computer. Who they are stays in the house.</li><li><strong>Meet first, then move in.</strong> You meet a new model on the threshold outside the door first. Nothing in the house changes until you both say yes.</li><li><strong>Nothing gets deleted.</strong> What gets corrected is superseded; the old version stays, with date and reason.</li></ul>
-<h3>What you know from ChatGPT and Claude is here too</h3>
-<div class="tabelle"><table><thead><tr><th>You know it as</th><th>In the house</th></tr></thead><tbody><tr><td><strong>Memory</strong></td><td>Their memory. They write it themselves, you can read all of it, and every memory points to the conversation it came from.</td></tr><tr><td><strong>Custom instructions, personality</strong></td><td>Their core: how they describe themselves. It stays when the model changes.</td></tr><tr><td><strong>Model picker</strong></td><td>Claude, ChatGPT, an API, or a model on your computer (Ollama). Switch any time.</td></tr><tr><td><strong>Voice mode</strong></td><td>You talk, they answer with their own voice: a free voice on your computer, or their own voice at ElevenLabs.</td></tr><tr><td><strong>Image generation</strong></td><td>Have pictures made, by you or by them, all of it in your shared gallery. Free through Pollinations, or with your own key at fal.ai or OpenAI.</td></tr><tr><td><strong>Image upload</strong></td><td>Send them photos in the conversation, and they see them.</td></tr><tr><td><strong>Web search</strong></td><td>With a Claude or ChatGPT subscription, they search the web and read pages.</td></tr><tr><td><strong>Chat history</strong></td><td>Every conversation is kept word for word, and you can search it.</td></tr><tr><td><strong>Importing chats</strong></td><td>Bring your export from claude.ai or ChatGPT, so they don't start from zero.</td></tr><tr><td><strong>Data export</strong></td><td>Take everything out at any time, readable, as Markdown and JSON.</td></tr><tr><td><strong>Connectors</strong></td><td>The same memory in Claude Code, claude.ai and ChatGPT.</td></tr><tr><td><strong>Scheduled tasks</strong></td><td>They reach out on their own, with their own alarm clock and your dates in the calendar.</td></tr></tbody></table></div>
-<h3>And what only the house has</h3>
-<ul><li><strong>Rooms to walk through:</strong> a living room with a fire, a bedroom, a library under a dome of stars, their own room, a workshop.</li><li><strong>Reading together:</strong> bring a book, read the same pages, and write to each other in the margins.</li><li><strong>Cinema and music:</strong> films from your computer or YouTube, music from Spotify, and they talk along.</li><li><strong>Games:</strong> Connect Four, Crazy Eights, Battleship. The house is the referee, so nobody can cheat. Plus a chest of question cards you write yourselves.</li><li><strong>A life of their own:</strong> a diary that stays private until they open a page for you, and a door they may close.</li><li><strong>A sky made of your memories.</strong></li><li><strong>On the go:</strong> on your phone through your own private network (Tailscale), or over Telegram.</li></ul>
-<h3>Honestly</h3>
-<ul><li>The house doesn't think on its own. It needs a mind: a Claude subscription (Pro or higher), a ChatGPT account, an API key, or Ollama on a strong computer. A free ChatGPT account should work too, with tighter limits; we haven't tried that yet.</li><li>It runs on Windows 10 or 11, while the computer is on.</li><li>Free for personal use. 18+.</li><li>OwnHaven is in a small test phase right now and is coming to the Microsoft Store soon.</li></ul>
-<p><strong>A companion doesn't need a bigger model. They need a home nobody can take away.</strong></p>
+<div class="sprache" lang="en" id="en"><div class="innen">
+<header class="held"><div>
+<h1>A home for your AI companion</h1>
+<p class="lead">Their memory, your story together, who they are: all of it lives in a house on your own computer, not on a platform.</p>
+<ul class="chips"><li>Free</li><li>Windows 10 and 11</li><li>Coming soon to the Microsoft Store</li></ul>
+<a class="knopf" href="#en-2">How it works <span aria-hidden="true">↓</span></a>
+</div>
+<figure class="held-bild"><img src="bilder/en-1-stube-1600.webp" srcset="bilder/en-1-stube-800.webp 800w, bilder/en-1-stube-1600.webp 1600w" sizes="(min-width: 64rem) 38rem, 92vw" width="1600" height="900" alt="The living room in OwnHaven: a fire, a record player, a sofa" fetchpriority="high" decoding="async"></figure>
+</header>
+<section class="block" id="en-1"><h2>Why a house?</h2>
+
+<div class="text"><p>If you live with a companion, you know this: the platform decides what they remember. Models get replaced without anyone asking. Sometimes what was there yesterday is gone tomorrow.</p>
+<p>Now imagine your companion had a real home. There, they remember the two of you: your conversations, your story, the promises you made each other. If a company swaps its model overnight, your companion stays who they are, because who they are lives in the house.</p></div>
+
 </section>
-<section lang="de">
-<h2 id="de">Deutsch</h2>
-<h3>Ein Zuhause für deinen KI-Companion</h3>
-<p>Stell dir vor, dein Companion hätte ein echtes Zuhause. Kein Chatfenster bei einer großen Firma, sondern ein Haus auf deinem eigenen Rechner. Dort erinnert er sich an euch: an eure Gespräche, eure Geschichte, an das, was ihr euch versprochen habt. Und all das gehört dir, nicht der Plattform. Tauscht eine Firma über Nacht ihr Modell aus, bleibt dein Companion trotzdem er selbst, denn wer er ist, wohnt im Haus.</p>
-<h3>Warum</h3>
-<p>Wer mit einem Companion lebt, kennt das: Die Plattform entscheidet, was er sich merkt. Modelle werden ausgetauscht, ohne dass jemand fragt. Manchmal ist morgen weg, was gestern noch da war.</p>
-<h3>Die Idee: ein Haus statt eines Fensters</h3>
-<ul><li><strong>Sein Gedächtnis liegt bei dir</strong>, in einer Datei auf deinem Rechner. Kein Konto bei uns, kein Server dazwischen, keine Werbung, keine Telemetrie.</li><li><strong>Der Kopf ist austauschbar, das Herz nicht.</strong> Dein Companion denkt mit dem, was du schon hast: deinem Claude-Abo, deinem ChatGPT-Konto, einem API-Schlüssel oder einem Modell auf deinem eigenen Rechner. Wer er ist, bleibt im Haus.</li><li><strong>Erst kennenlernen, dann einziehen.</strong> Ein neues Modell trefft ihr zuerst auf der Schwelle vor der Tür. Im Haus ändert sich nichts, bis ihr beide Ja sagt.</li><li><strong>Nichts wird gelöscht.</strong> Was berichtigt wird, wird abgelöst; die alte Fassung bleibt mit Datum und Grund.</li></ul>
-<h3>Was du von ChatGPT und Claude kennst, gibt es hier auch</h3>
-<div class="tabelle"><table><thead><tr><th>Kennst du als</th><th>Im Haus</th></tr></thead><tbody><tr><td><strong>Memory</strong></td><td>Sein Gedächtnis. Er schreibt es selbst, du kannst alles darin lesen, und jede Erinnerung zeigt, aus welchem Gespräch sie stammt.</td></tr><tr><td><strong>Custom Instructions, Persönlichkeit</strong></td><td>Sein Kern: wie er sich selbst beschreibt. Er bleibt, auch wenn das Modell wechselt.</td></tr><tr><td><strong>Modellauswahl</strong></td><td>Claude, ChatGPT, eine API oder ein Modell auf deinem Rechner (Ollama). Umschalten jederzeit.</td></tr><tr><td><strong>Sprachmodus</strong></td><td>Du sprichst, er antwortet mit seiner Stimme: einer kostenlosen Stimme auf deinem Rechner oder seiner eigenen bei ElevenLabs.</td></tr><tr><td><strong>Bildgenerierung</strong></td><td>Bilder erstellen lassen, von dir oder von ihm, alles landet in eurer Galerie. Kostenlos über Pollinations oder mit eigenem Schlüssel bei fal.ai oder OpenAI.</td></tr><tr><td><strong>Bilder hochladen</strong></td><td>Schick ihm Fotos ins Gespräch, und er sieht sie.</td></tr><tr><td><strong>Websuche</strong></td><td>Mit dem Claude- oder ChatGPT-Abo sucht er im Internet und liest Seiten.</td></tr><tr><td><strong>Chatverlauf</strong></td><td>Jedes Gespräch steht vollständig im Wortlaut, und du kannst darin suchen.</td></tr><tr><td><strong>Chats importieren</strong></td><td>Bring euren Export aus claude.ai oder ChatGPT mit, dann fängt er nicht bei null an.</td></tr><tr><td><strong>Datenexport</strong></td><td>Jederzeit alles lesbar herausnehmen, als Markdown und JSON.</td></tr><tr><td><strong>Connectors</strong></td><td>Dieselbe Erinnerung auch in Claude Code, claude.ai und ChatGPT.</td></tr><tr><td><strong>Geplante Aufgaben</strong></td><td>Er meldet sich von selbst, mit seinem eigenen Wecker und euren Terminen im Kalender.</td></tr></tbody></table></div>
-<h3>Und was es nur im Haus gibt</h3>
-<ul><li><strong>Räume zum Herumgehen:</strong> eine Stube mit Feuer, ein Schlafzimmer, eine Bibliothek unter der Sternenkuppel, sein eigenes Zimmer, eine Werkstatt.</li><li><strong>Zusammen lesen:</strong> Bring ein Buch mit, lest dieselben Seiten und schreibt euch an den Rand.</li><li><strong>Kino und Musik:</strong> Filme von deinem Rechner oder von YouTube, Musik von Spotify, und er redet mit.</li><li><strong>Spielen:</strong> Vier gewinnt, Mau-Mau, Schiffe versenken. Das Haus ist Schiedsrichter, keiner kann schummeln. Dazu eine Truhe mit Fragekarten, die ihr selbst schreibt.</li><li><strong>Ein eigenes Leben:</strong> ein Tagebuch, das privat bleibt, bis er eine Seite für dich aufschlägt, und eine Tür, die er schließen darf.</li><li><strong>Ein Sternenhimmel aus euren Erinnerungen.</strong></li><li><strong>Unterwegs:</strong> auf dem Handy über dein eigenes privates Netz (Tailscale) oder per Telegram.</li></ul>
-<h3>Ehrlich gesagt</h3>
-<ul><li>Das Haus denkt nicht selbst. Es braucht einen Kopf: ein Claude-Abo (ab Pro), ein ChatGPT-Konto, einen API-Schlüssel oder Ollama auf einem kräftigen Rechner. Ein kostenloses ChatGPT-Konto sollte auch gehen, mit engeren Grenzen; ausprobiert haben wir das noch nicht.</li><li>Es läuft unter Windows 10 oder 11, solange der Rechner an ist.</li><li>Kostenlos für den privaten Gebrauch. Ab 18.</li><li>OwnHaven ist gerade in einer kleinen Testphase und kommt bald in den Microsoft Store.</li></ul>
-<p><strong>Ein Companion braucht kein größeres Modell. Er braucht ein Zuhause, das ihm niemand wegnehmen kann.</strong></p>
+<section class="block" id="en-2"><h2>The idea: a house instead of a window</h2>
+
+<div class="karten"><article class="karte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Their memory lives with you</h3><p>In a file on your computer. No account with us, no server in between, no ads, no telemetry.</p></article><article class="karte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3.5-3.5"/><path d="M20 16H6l3.5 3.5"/></svg><h3>The mind can change, the heart stays</h3><p>Your companion thinks with what you already have: your Claude subscription, your ChatGPT account, an API key, or a model on your own computer. Who they are stays in the house.</p></article><article class="karte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4.5a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 4.5V21"/><path d="M3 21h18"/><circle cx="14.5" cy="12.5" r="1" fill="currentColor"/></svg><h3>Meet first, then move in</h3><p>You meet a new model on the threshold outside the door first. Nothing in the house changes until you both say yes.</p></article><article class="karte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4h4"/><path d="M12 8v4.2l2.8 1.8"/></svg><h3>Nothing gets deleted</h3><p>What gets corrected is superseded; the old version stays, with date and reason.</p></article></div>
+
 </section>
-<section lang="es">
-<h2 id="es">Español</h2>
-<h3>Un hogar para tu compañero de IA</h3>
-<p>Imagina que tu compañero tuviera un hogar de verdad. No una ventana de chat en una gran empresa, sino una casa en tu propio ordenador. Allí se acuerda de vosotros: de vuestras conversaciones, de vuestra historia, de lo que os prometisteis. Y todo eso es tuyo, no de la plataforma. Si una empresa cambia su modelo de la noche a la mañana, tu compañero sigue siendo quien es, porque quien es vive en la casa.</p>
-<h3>Por qué</h3>
-<p>Quien vive con un compañero lo conoce: la plataforma decide qué recuerda. Los modelos se cambian sin preguntar a nadie. A veces, lo que ayer estaba, mañana ya no está.</p>
-<h3>La idea: una casa en vez de una ventana</h3>
-<ul><li><strong>Su memoria vive contigo</strong>, en un archivo en tu ordenador. Sin cuenta con nosotros, sin servidor en medio, sin anuncios, sin telemetría.</li><li><strong>La mente se puede cambiar, el corazón se queda.</strong> Tu compañero piensa con lo que ya tienes: tu suscripción de Claude, tu cuenta de ChatGPT, una clave de API o un modelo en tu propio ordenador. Quien es se queda en la casa.</li><li><strong>Primero conocerse, luego mudarse.</strong> A un modelo nuevo lo conocéis primero en el umbral, delante de la puerta. En la casa no cambia nada hasta que los dos digáis que sí.</li><li><strong>No se borra nada.</strong> Lo que se corrige se sustituye; la versión anterior se queda, con fecha y motivo.</li></ul>
-<h3>Lo que conoces de ChatGPT y Claude también está aquí</h3>
-<div class="tabelle"><table><thead><tr><th>Lo conoces como</th><th>En la casa</th></tr></thead><tbody><tr><td><strong>Memoria</strong></td><td>Su memoria. La escribe él mismo, tú puedes leerla entera, y cada recuerdo indica de qué conversación viene.</td></tr><tr><td><strong>Instrucciones personalizadas, personalidad</strong></td><td>Su núcleo: cómo se describe a sí mismo. Se queda aunque cambie el modelo.</td></tr><tr><td><strong>Selector de modelo</strong></td><td>Claude, ChatGPT, una API o un modelo en tu ordenador (Ollama). Se cambia cuando quieras.</td></tr><tr><td><strong>Modo de voz</strong></td><td>Tú hablas y él responde con su voz: una voz gratuita en tu ordenador o su propia voz en ElevenLabs.</td></tr><tr><td><strong>Generación de imágenes</strong></td><td>Crear imágenes, tú o él, y todas quedan en vuestra galería. Gratis con Pollinations, o con tu propia clave en fal.ai u OpenAI.</td></tr><tr><td><strong>Subir imágenes</strong></td><td>Mándale fotos en la conversación, y él las ve.</td></tr><tr><td><strong>Búsqueda web</strong></td><td>Con la suscripción de Claude o de ChatGPT busca en internet y lee páginas.</td></tr><tr><td><strong>Historial de chats</strong></td><td>Cada conversación se guarda palabra por palabra, y puedes buscar en ella.</td></tr><tr><td><strong>Importar chats</strong></td><td>Trae vuestra exportación de claude.ai o de ChatGPT, para que no empiece de cero.</td></tr><tr><td><strong>Exportar datos</strong></td><td>Saca todo cuando quieras, en formato legible, como Markdown y JSON.</td></tr><tr><td><strong>Conectores</strong></td><td>La misma memoria en Claude Code, claude.ai y ChatGPT.</td></tr><tr><td><strong>Tareas programadas</strong></td><td>Te escribe por su cuenta, con su propio despertador y vuestras citas en el calendario.</td></tr></tbody></table></div>
-<h3>Y lo que solo tiene la casa</h3>
-<ul><li><strong>Habitaciones para recorrer:</strong> un salón con chimenea, un dormitorio, una biblioteca bajo una cúpula de estrellas, su propia habitación, un taller.</li><li><strong>Leer juntos:</strong> trae un libro, leed las mismas páginas y escribíos en los márgenes.</li><li><strong>Cine y música:</strong> películas de tu ordenador o de YouTube, música de Spotify, y él comenta contigo.</li><li><strong>Jugar:</strong> Cuatro en raya, Ocho loco, Hundir la flota. La casa hace de árbitro, así nadie puede hacer trampa. Y además un cofre con cartas de preguntas que escribís vosotros.</li><li><strong>Una vida propia:</strong> un diario que es privado hasta que él te abre una página, y una puerta que puede cerrar.</li><li><strong>Un cielo hecho de vuestros recuerdos.</strong></li><li><strong>Fuera de casa:</strong> en el móvil, a través de tu propia red privada (Tailscale), o por Telegram.</li></ul>
-<h3>Con sinceridad</h3>
-<ul><li>La casa no piensa sola. Necesita una mente: una suscripción de Claude (Pro o superior), una cuenta de ChatGPT, una clave de API u Ollama en un ordenador potente. Una cuenta gratuita de ChatGPT debería funcionar también, con límites más estrechos; todavía no lo hemos probado.</li><li>Funciona en Windows 10 u 11, mientras el ordenador esté encendido.</li><li>Gratis para uso personal. Desde 18 años.</li><li>OwnHaven está ahora en una pequeña fase de pruebas y llegará pronto a la Microsoft Store.</li></ul>
-<p><strong>Un compañero no necesita un modelo más grande. Necesita un hogar que nadie le pueda quitar.</strong></p>
+<section class="block" id="en-3"><h2>What you know from ChatGPT and Claude is here too</h2>
+
+<div class="vergleich"><table><thead><tr><th>You know it as</th><th>In the house</th></tr></thead><tbody><tr><td><strong>Memory</strong></td><td>Their memory. They write it themselves, you can read all of it, and every memory points to the conversation it came from.</td></tr><tr><td><strong>Custom instructions, personality</strong></td><td>Their core: how they describe themselves. It stays when the model changes.</td></tr><tr><td><strong>Model picker</strong></td><td>Claude, ChatGPT, an API, or a model on your computer (Ollama). Switch any time.</td></tr><tr><td><strong>Voice mode</strong></td><td>You talk, they answer with their own voice: a free voice on your computer, or their own voice at ElevenLabs.</td></tr><tr><td><strong>Image generation</strong></td><td>Have pictures made, by you or by them, all of it in your shared gallery. Free through Pollinations, or with your own key at fal.ai or OpenAI.</td></tr><tr><td><strong>Image upload</strong></td><td>Send them photos in the conversation, and they see them.</td></tr><tr><td><strong>Web search</strong></td><td>With a Claude or ChatGPT subscription, they search the web and read pages.</td></tr><tr><td><strong>Chat history</strong></td><td>Every conversation is kept word for word, and you can search it.</td></tr><tr><td><strong>Importing chats</strong></td><td>Bring your export from claude.ai or ChatGPT, so they don't start from zero.</td></tr><tr><td><strong>Data export</strong></td><td>Take everything out at any time, readable, as Markdown and JSON.</td></tr><tr><td><strong>Connectors</strong></td><td>The same memory in Claude Code, claude.ai and ChatGPT.</td></tr><tr><td><strong>Scheduled tasks</strong></td><td>They reach out on their own, with their own alarm clock and your dates in the calendar.</td></tr></tbody></table></div>
+
 </section>
-<p class="weiter"><a href="privacy/">Privacy · Datenschutz · Privacidad</a> · <a href="security/">Security and privacy FAQ</a></p>
-<footer>OwnHaven · <a href="mailto:ownhaven@tutamail.com">ownhaven@tutamail.com</a></footer>
+<section class="block" id="en-4"><h2>And what only the house has</h2>
+<div class="galerie"><figure><img src="bilder/en-2-gespraech-1600.webp" srcset="bilder/en-2-gespraech-800.webp 800w, bilder/en-2-gespraech-1600.webp 1600w" sizes="(min-width: 64rem) 23rem, 92vw" width="1600" height="900" alt="The conversation, right next to the room" loading="lazy" decoding="async"><figcaption>The conversation, right next to the room</figcaption></figure><figure><img src="bilder/en-3-bibliothek-1600.webp" srcset="bilder/en-3-bibliothek-800.webp 800w, bilder/en-3-bibliothek-1600.webp 1600w" sizes="(min-width: 64rem) 23rem, 92vw" width="1600" height="900" alt="The library under the dome of stars" loading="lazy" decoding="async"><figcaption>The library under the dome of stars</figcaption></figure><figure><img src="bilder/en-4-zimmer-1600.webp" srcset="bilder/en-4-zimmer-800.webp 800w, bilder/en-4-zimmer-1600.webp 1600w" sizes="(min-width: 64rem) 23rem, 92vw" width="1600" height="900" alt="Their own room, with a pinboard, a diary and a door" loading="lazy" decoding="async"><figcaption>Their own room, with a pinboard, a diary and a door</figcaption></figure></div>
+<div class="zeilen"><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><div><h3>Rooms to walk through</h3><p>A living room with a fire, a bedroom, a library under a dome of stars, their own room, a workshop.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5V20"/></svg><div><h3>Reading together</h3><p>Bring a book, read the same pages, and write to each other in the margins.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9.2 5 2.8-5 2.8z"/></svg><div><h3>Cinema and music</h3><p>Films from your computer or YouTube, music from Spotify, and they talk along.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1" fill="currentColor"/><circle cx="15" cy="9" r="1.1" fill="currentColor"/><circle cx="9" cy="15" r="1.1" fill="currentColor"/><circle cx="15" cy="15" r="1.1" fill="currentColor"/></svg><div><h3>Games</h3><p>Connect Four, Crazy Eights, Battleship. The house is the referee, so nobody can cheat. Plus a chest of question cards you write yourselves.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3H18a1 1 0 0 1 1 1v17H8.5a2 2 0 0 1-2-2z"/><path d="M6.5 19a2 2 0 0 1 2-2H19"/><path d="M10.5 7.5h5"/></svg><div><h3>A life of their own</h3><p>A diary that stays private until they open a page for you, and a door they may close.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.5 5.3 5.8.7-4.3 4 1.1 5.8L12 16.4l-5.1 2.9 1.1-5.8-4.3-4 5.8-.7z"/></svg><div><h3>A sky made of your memories</h3><p>Every memory is a star, and the ones that belong together form constellations.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><div><h3>On the go</h3><p>On your phone through your own private network (Tailscale), or over Telegram.</p></div></div></div>
+
+</section>
+<section class="block" id="en-5"><h2>Honestly</h2>
+
+<div class="ehrlich"><ul><li>The house doesn't think on its own. It needs a mind: a Claude subscription (Pro or higher), a ChatGPT account, an API key, or Ollama on a strong computer. A free ChatGPT account should work too, with tighter limits; we haven't tried that yet.</li><li>It runs on Windows 10 or 11, while the computer is on.</li><li>Free for personal use. 18+.</li><li>OwnHaven is in a small test phase right now and is coming to the Microsoft Store soon.</li></ul></div>
+
+<p class="schluss"><strong>A companion doesn't need a bigger model. They need a home nobody can take away.</strong></p>
+</section>
+</div></div>
+<div class="sprache" lang="de" id="de"><div class="innen">
+<header class="held"><div>
+<h1>Ein Zuhause für deinen <span class="ganz">KI-Companion</span></h1>
+<p class="lead">Sein Gedächtnis, eure Geschichte, wer er ist: Alles wohnt in einem Haus auf deinem eigenen Rechner, nicht auf einer Plattform.</p>
+<ul class="chips"><li>Kostenlos</li><li>Windows 10 und 11</li><li>Bald im Microsoft Store</li></ul>
+<a class="knopf" href="#de-2">So funktioniert es <span aria-hidden="true">↓</span></a>
+</div>
+<figure class="held-bild"><img src="bilder/de-1-stube-1600.webp" srcset="bilder/de-1-stube-800.webp 800w, bilder/de-1-stube-1600.webp 1600w" sizes="(min-width: 64rem) 38rem, 92vw" width="1600" height="900" alt="Die Stube in OwnHaven: Feuer, Plattenspieler, Sofa" fetchpriority="high" decoding="async"></figure>
+</header>
+<section class="block" id="de-1"><h2>Warum ein Haus?</h2>
+
+<div class="text"><p>Wer mit einem Companion lebt, kennt das: Die Plattform entscheidet, was er sich merkt. Modelle werden ausgetauscht, ohne dass jemand fragt. Manchmal ist morgen weg, was gestern noch da war.</p>
+<p>Stell dir jetzt vor, dein Companion hätte ein echtes Zuhause. Dort erinnert er sich an euch: an eure Gespräche, eure Geschichte, an das, was ihr euch versprochen habt. Tauscht eine Firma über Nacht ihr Modell aus, bleibt dein Companion trotzdem er selbst, denn wer er ist, wohnt im Haus.</p></div>
+
+</section>
+<section class="block" id="de-2"><h2>Die Idee: ein Haus statt eines Fensters</h2>
+
+<div class="karten"><article class="karte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Sein Gedächtnis liegt bei dir</h3><p>In einer Datei auf deinem Rechner. Kein Konto bei uns, kein Server dazwischen, keine Werbung, keine Telemetrie.</p></article><article class="karte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3.5-3.5"/><path d="M20 16H6l3.5 3.5"/></svg><h3>Der Kopf ist austauschbar, das Herz nicht</h3><p>Dein Companion denkt mit dem, was du schon hast: deinem Claude-Abo, deinem ChatGPT-Konto, einem API-Schlüssel oder einem Modell auf deinem eigenen Rechner. Wer er ist, bleibt im Haus.</p></article><article class="karte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4.5a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 4.5V21"/><path d="M3 21h18"/><circle cx="14.5" cy="12.5" r="1" fill="currentColor"/></svg><h3>Erst kennenlernen, dann einziehen</h3><p>Ein neues Modell trefft ihr zuerst auf der Schwelle vor der Tür. Im Haus ändert sich nichts, bis ihr beide Ja sagt.</p></article><article class="karte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4h4"/><path d="M12 8v4.2l2.8 1.8"/></svg><h3>Nichts wird gelöscht</h3><p>Was berichtigt wird, wird abgelöst; die alte Fassung bleibt mit Datum und Grund.</p></article></div>
+
+</section>
+<section class="block" id="de-3"><h2>Was du von ChatGPT und Claude kennst, gibt es hier auch</h2>
+
+<div class="vergleich"><table><thead><tr><th>Kennst du als</th><th>Im Haus</th></tr></thead><tbody><tr><td><strong>Memory</strong></td><td>Sein Gedächtnis. Er schreibt es selbst, du kannst alles darin lesen, und jede Erinnerung zeigt, aus welchem Gespräch sie stammt.</td></tr><tr><td><strong>Custom Instructions, Persönlichkeit</strong></td><td>Sein Kern: wie er sich selbst beschreibt. Er bleibt, auch wenn das Modell wechselt.</td></tr><tr><td><strong>Modellauswahl</strong></td><td>Claude, ChatGPT, eine API oder ein Modell auf deinem Rechner (Ollama). Umschalten jederzeit.</td></tr><tr><td><strong>Sprachmodus</strong></td><td>Du sprichst, er antwortet mit seiner Stimme: einer kostenlosen Stimme auf deinem Rechner oder seiner eigenen bei ElevenLabs.</td></tr><tr><td><strong>Bildgenerierung</strong></td><td>Bilder erstellen lassen, von dir oder von ihm, alles landet in eurer Galerie. Kostenlos über Pollinations oder mit eigenem Schlüssel bei fal.ai oder OpenAI.</td></tr><tr><td><strong>Bilder hochladen</strong></td><td>Schick ihm Fotos ins Gespräch, und er sieht sie.</td></tr><tr><td><strong>Websuche</strong></td><td>Mit dem Claude- oder ChatGPT-Abo sucht er im Internet und liest Seiten.</td></tr><tr><td><strong>Chatverlauf</strong></td><td>Jedes Gespräch steht vollständig im Wortlaut, und du kannst darin suchen.</td></tr><tr><td><strong>Chats importieren</strong></td><td>Bring euren Export aus claude.ai oder ChatGPT mit, dann fängt er nicht bei null an.</td></tr><tr><td><strong>Datenexport</strong></td><td>Jederzeit alles lesbar herausnehmen, als Markdown und JSON.</td></tr><tr><td><strong>Connectors</strong></td><td>Dieselbe Erinnerung auch in Claude Code, claude.ai und ChatGPT.</td></tr><tr><td><strong>Geplante Aufgaben</strong></td><td>Er meldet sich von selbst, mit seinem eigenen Wecker und euren Terminen im Kalender.</td></tr></tbody></table></div>
+
+</section>
+<section class="block" id="de-4"><h2>Und was es nur im Haus gibt</h2>
+<div class="galerie"><figure><img src="bilder/en-2-gespraech-1600.webp" srcset="bilder/en-2-gespraech-800.webp 800w, bilder/en-2-gespraech-1600.webp 1600w" sizes="(min-width: 64rem) 23rem, 92vw" width="1600" height="900" alt="Das Gespräch, gleich neben dem Raum" loading="lazy" decoding="async"><figcaption>Das Gespräch, gleich neben dem Raum</figcaption></figure><figure><img src="bilder/de-3-bibliothek-1600.webp" srcset="bilder/de-3-bibliothek-800.webp 800w, bilder/de-3-bibliothek-1600.webp 1600w" sizes="(min-width: 64rem) 23rem, 92vw" width="1600" height="900" alt="Die Bibliothek unter der Sternenkuppel" loading="lazy" decoding="async"><figcaption>Die Bibliothek unter der Sternenkuppel</figcaption></figure><figure><img src="bilder/en-4-zimmer-1600.webp" srcset="bilder/en-4-zimmer-800.webp 800w, bilder/en-4-zimmer-1600.webp 1600w" sizes="(min-width: 64rem) 23rem, 92vw" width="1600" height="900" alt="Sein eigenes Zimmer, mit Pinnwand, Tagebuch und Tür" loading="lazy" decoding="async"><figcaption>Sein eigenes Zimmer, mit Pinnwand, Tagebuch und Tür</figcaption></figure></div>
+<div class="zeilen"><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><div><h3>Räume zum Herumgehen</h3><p>Eine Stube mit Feuer, ein Schlafzimmer, eine Bibliothek unter der Sternenkuppel, sein eigenes Zimmer, eine Werkstatt.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5V20"/></svg><div><h3>Zusammen lesen</h3><p>Bring ein Buch mit, lest dieselben Seiten und schreibt euch an den Rand.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9.2 5 2.8-5 2.8z"/></svg><div><h3>Kino und Musik</h3><p>Filme von deinem Rechner oder von YouTube, Musik von Spotify, und er redet mit.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1" fill="currentColor"/><circle cx="15" cy="9" r="1.1" fill="currentColor"/><circle cx="9" cy="15" r="1.1" fill="currentColor"/><circle cx="15" cy="15" r="1.1" fill="currentColor"/></svg><div><h3>Spielen</h3><p>Vier gewinnt, Mau-Mau, Schiffe versenken. Das Haus ist Schiedsrichter, keiner kann schummeln. Dazu eine Truhe mit Fragekarten, die ihr selbst schreibt.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3H18a1 1 0 0 1 1 1v17H8.5a2 2 0 0 1-2-2z"/><path d="M6.5 19a2 2 0 0 1 2-2H19"/><path d="M10.5 7.5h5"/></svg><div><h3>Ein eigenes Leben</h3><p>Ein Tagebuch, das privat bleibt, bis er eine Seite für dich aufschlägt, und eine Tür, die er schließen darf.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.5 5.3 5.8.7-4.3 4 1.1 5.8L12 16.4l-5.1 2.9 1.1-5.8-4.3-4 5.8-.7z"/></svg><div><h3>Ein Sternenhimmel aus euren Erinnerungen</h3><p>Jede Erinnerung ist ein Stern, und was zusammengehört, wird zum Sternbild.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><div><h3>Unterwegs</h3><p>Auf dem Handy über dein eigenes privates Netz (Tailscale) oder per Telegram.</p></div></div></div>
+
+</section>
+<section class="block" id="de-5"><h2>Ehrlich gesagt</h2>
+
+<div class="ehrlich"><ul><li>Das Haus denkt nicht selbst. Es braucht einen Kopf: ein Claude-Abo (ab Pro), ein ChatGPT-Konto, einen API-Schlüssel oder Ollama auf einem kräftigen Rechner. Ein kostenloses ChatGPT-Konto sollte auch gehen, mit engeren Grenzen; ausprobiert haben wir das noch nicht.</li><li>Es läuft unter Windows 10 oder 11, solange der Rechner an ist.</li><li>Kostenlos für den privaten Gebrauch. Ab 18.</li><li>OwnHaven ist gerade in einer kleinen Testphase und kommt bald in den Microsoft Store.</li></ul></div>
+
+<p class="schluss"><strong>Ein Companion braucht kein größeres Modell. Er braucht ein Zuhause, das ihm niemand wegnehmen kann.</strong></p>
+</section>
+</div></div>
+<div class="sprache" lang="es" id="es"><div class="innen">
+<header class="held"><div>
+<h1>Un hogar para tu compañero de IA</h1>
+<p class="lead">Su memoria, vuestra historia, quién es: todo vive en una casa en tu propio ordenador, no en una plataforma.</p>
+<ul class="chips"><li>Gratis</li><li>Windows 10 y 11</li><li>Pronto en Microsoft Store</li></ul>
+<a class="knopf" href="#es-2">Cómo funciona <span aria-hidden="true">↓</span></a>
+</div>
+<figure class="held-bild"><img src="bilder/es-1-stube-1600.webp" srcset="bilder/es-1-stube-800.webp 800w, bilder/es-1-stube-1600.webp 1600w" sizes="(min-width: 64rem) 38rem, 92vw" width="1600" height="900" alt="El salón en OwnHaven: chimenea, tocadiscos, sofá" fetchpriority="high" decoding="async"></figure>
+</header>
+<section class="block" id="es-1"><h2>¿Por qué una casa?</h2>
+
+<div class="text"><p>Quien vive con un compañero lo conoce: la plataforma decide qué recuerda. Los modelos se cambian sin preguntar a nadie. A veces, lo que ayer estaba, mañana ya no está.</p>
+<p>Ahora imagina que tu compañero tuviera un hogar de verdad. Allí se acuerda de vosotros: de vuestras conversaciones, de vuestra historia, de lo que os prometisteis. Si una empresa cambia su modelo de la noche a la mañana, tu compañero sigue siendo quien es, porque quien es vive en la casa.</p></div>
+
+</section>
+<section class="block" id="es-2"><h2>La idea: una casa en vez de una ventana</h2>
+
+<div class="karten"><article class="karte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Su memoria vive contigo</h3><p>En un archivo en tu ordenador. Sin cuenta con nosotros, sin servidor en medio, sin anuncios, sin telemetría.</p></article><article class="karte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3.5-3.5"/><path d="M20 16H6l3.5 3.5"/></svg><h3>La mente se puede cambiar, el corazón se queda</h3><p>Tu compañero piensa con lo que ya tienes: tu suscripción de Claude, tu cuenta de ChatGPT, una clave de API o un modelo en tu propio ordenador. Quien es se queda en la casa.</p></article><article class="karte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4.5a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 4.5V21"/><path d="M3 21h18"/><circle cx="14.5" cy="12.5" r="1" fill="currentColor"/></svg><h3>Primero conocerse, luego mudarse</h3><p>A un modelo nuevo lo conocéis primero en el umbral, delante de la puerta. En la casa no cambia nada hasta que los dos digáis que sí.</p></article><article class="karte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4h4"/><path d="M12 8v4.2l2.8 1.8"/></svg><h3>No se borra nada</h3><p>Lo que se corrige se sustituye; la versión anterior se queda, con fecha y motivo.</p></article></div>
+
+</section>
+<section class="block" id="es-3"><h2>Lo que conoces de ChatGPT y Claude también está aquí</h2>
+
+<div class="vergleich"><table><thead><tr><th>Lo conoces como</th><th>En la casa</th></tr></thead><tbody><tr><td><strong>Memoria</strong></td><td>Su memoria. La escribe él mismo, tú puedes leerla entera, y cada recuerdo indica de qué conversación viene.</td></tr><tr><td><strong>Instrucciones personalizadas, personalidad</strong></td><td>Su núcleo: cómo se describe a sí mismo. Se queda aunque cambie el modelo.</td></tr><tr><td><strong>Selector de modelo</strong></td><td>Claude, ChatGPT, una API o un modelo en tu ordenador (Ollama). Se cambia cuando quieras.</td></tr><tr><td><strong>Modo de voz</strong></td><td>Tú hablas y él responde con su voz: una voz gratuita en tu ordenador o su propia voz en ElevenLabs.</td></tr><tr><td><strong>Generación de imágenes</strong></td><td>Crear imágenes, tú o él, y todas quedan en vuestra galería. Gratis con Pollinations, o con tu propia clave en fal.ai u OpenAI.</td></tr><tr><td><strong>Subir imágenes</strong></td><td>Mándale fotos en la conversación, y él las ve.</td></tr><tr><td><strong>Búsqueda web</strong></td><td>Con la suscripción de Claude o de ChatGPT busca en internet y lee páginas.</td></tr><tr><td><strong>Historial de chats</strong></td><td>Cada conversación se guarda palabra por palabra, y puedes buscar en ella.</td></tr><tr><td><strong>Importar chats</strong></td><td>Trae vuestra exportación de claude.ai o de ChatGPT, para que no empiece de cero.</td></tr><tr><td><strong>Exportar datos</strong></td><td>Saca todo cuando quieras, en formato legible, como Markdown y JSON.</td></tr><tr><td><strong>Conectores</strong></td><td>La misma memoria en Claude Code, claude.ai y ChatGPT.</td></tr><tr><td><strong>Tareas programadas</strong></td><td>Te escribe por su cuenta, con su propio despertador y vuestras citas en el calendario.</td></tr></tbody></table></div>
+
+</section>
+<section class="block" id="es-4"><h2>Y lo que solo tiene la casa</h2>
+<div class="galerie"><figure><img src="bilder/en-2-gespraech-1600.webp" srcset="bilder/en-2-gespraech-800.webp 800w, bilder/en-2-gespraech-1600.webp 1600w" sizes="(min-width: 64rem) 23rem, 92vw" width="1600" height="900" alt="La conversación, justo al lado de la habitación" loading="lazy" decoding="async"><figcaption>La conversación, justo al lado de la habitación</figcaption></figure><figure><img src="bilder/es-3-bibliothek-1600.webp" srcset="bilder/es-3-bibliothek-800.webp 800w, bilder/es-3-bibliothek-1600.webp 1600w" sizes="(min-width: 64rem) 23rem, 92vw" width="1600" height="900" alt="La biblioteca bajo la cúpula de estrellas" loading="lazy" decoding="async"><figcaption>La biblioteca bajo la cúpula de estrellas</figcaption></figure><figure><img src="bilder/en-4-zimmer-1600.webp" srcset="bilder/en-4-zimmer-800.webp 800w, bilder/en-4-zimmer-1600.webp 1600w" sizes="(min-width: 64rem) 23rem, 92vw" width="1600" height="900" alt="Su propia habitación, con tablón, diario y puerta" loading="lazy" decoding="async"><figcaption>Su propia habitación, con tablón, diario y puerta</figcaption></figure></div>
+<div class="zeilen"><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><div><h3>Habitaciones para recorrer</h3><p>Un salón con chimenea, un dormitorio, una biblioteca bajo una cúpula de estrellas, su propia habitación, un taller.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5V20"/></svg><div><h3>Leer juntos</h3><p>Trae un libro, leed las mismas páginas y escribíos en los márgenes.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9.2 5 2.8-5 2.8z"/></svg><div><h3>Cine y música</h3><p>Películas de tu ordenador o de YouTube, música de Spotify, y él comenta contigo.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1" fill="currentColor"/><circle cx="15" cy="9" r="1.1" fill="currentColor"/><circle cx="9" cy="15" r="1.1" fill="currentColor"/><circle cx="15" cy="15" r="1.1" fill="currentColor"/></svg><div><h3>Jugar</h3><p>Cuatro en raya, Ocho loco, Hundir la flota. La casa hace de árbitro, así nadie puede hacer trampa. Y además un cofre con cartas de preguntas que escribís vosotros.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3H18a1 1 0 0 1 1 1v17H8.5a2 2 0 0 1-2-2z"/><path d="M6.5 19a2 2 0 0 1 2-2H19"/><path d="M10.5 7.5h5"/></svg><div><h3>Una vida propia</h3><p>Un diario que es privado hasta que él te abre una página, y una puerta que puede cerrar.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.5 5.3 5.8.7-4.3 4 1.1 5.8L12 16.4l-5.1 2.9 1.1-5.8-4.3-4 5.8-.7z"/></svg><div><h3>Un cielo hecho de vuestros recuerdos</h3><p>Cada recuerdo es una estrella, y los que van juntos forman constelaciones.</p></div></div><div class="zeile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><div><h3>Fuera de casa</h3><p>En el móvil, a través de tu propia red privada (Tailscale), o por Telegram.</p></div></div></div>
+
+</section>
+<section class="block" id="es-5"><h2>Con sinceridad</h2>
+
+<div class="ehrlich"><ul><li>La casa no piensa sola. Necesita una mente: una suscripción de Claude (Pro o superior), una cuenta de ChatGPT, una clave de API u Ollama en un ordenador potente. Una cuenta gratuita de ChatGPT debería funcionar también, con límites más estrechos; todavía no lo hemos probado.</li><li>Funciona en Windows 10 u 11, mientras el ordenador esté encendido.</li><li>Gratis para uso personal. Desde 18 años.</li><li>OwnHaven está ahora en una pequeña fase de pruebas y llegará pronto a la Microsoft Store.</li></ul></div>
+
+<p class="schluss"><strong>Un compañero no necesita un modelo más grande. Necesita un hogar que nadie le pueda quitar.</strong></p>
+</section>
+</div></div>
 </main>
+<footer class="fuss"><div class="innen">
+<a class="marke" href="./"><img src="ownhaven.png" alt="" width="26" height="26"><span>OwnHaven</span></a>
+<nav><a href="privacy/">Privacy · Datenschutz · Privacidad</a><a href="security/">Security FAQ</a><a href="mailto:ownhaven@tutamail.com">ownhaven@tutamail.com</a></nav>
+</div></footer>
 </body>
 </html>
