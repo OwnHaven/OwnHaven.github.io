@@ -4,33 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OwnHaven — Privacy / Datenschutz / Privacidad</title>
+<meta name="theme-color" content="#120e16">
 <link rel="icon" href="../favicon.png">
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; background: #16121a; color: #ece6f2; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; color: #f3e3c3; line-height: 1.25; }
-  h1 { font-size: 2.1rem; margin: .5rem 0 1rem; }
-  h2 { font-size: 1.5rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #3a3145; }
-  h3 { font-size: 1.15rem; margin-top: 1.75rem; }
-  a { color: #e9bc76; }
+  :root { color-scheme: dark; --grund: #120e16; --flaeche: #1b1521; --flaeche2: #241c2c; --linie: #33293d; --text: #ece6f2; --mild: #d4cbde; --leise: #a99fb5; --bernstein: #e9bc76; --creme: #f3e3c3; --weit: 72rem; --schmal: 44rem; --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { margin: 0; background: var(--grund); color: var(--text); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60rem 40rem at 85% -10%, rgba(233,188,118,.11), transparent 60%), radial-gradient(50rem 34rem at -15% 25%, rgba(140,110,220,.10), transparent 60%); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: normal; color: var(--creme); line-height: 1.2; letter-spacing: -.01em; }
+  h1, h2 { text-wrap: balance; }
+  a { color: var(--bernstein); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   code { background: #2a2333; padding: .05rem .35rem; border-radius: 4px; font-size: .92em; }
-  .stand { color: #a99fb5; font-size: .92rem; }
+  .innen { max-width: var(--weit); margin: 0 auto; padding: 0 1.25rem; }
+
+  .leiste { position: sticky; top: 0; z-index: 10; background: rgba(18,14,22,.8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.06); }
+  .leiste .innen { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4rem; }
+  .marke { display: flex; align-items: center; gap: .6rem; color: var(--creme); text-decoration: none; font-family: var(--serif); font-size: 1.25rem; }
+  .marke img { width: 32px; height: 32px; border-radius: 8px; }
+  .leiste nav { display: flex; gap: 1.1rem; font-size: .92rem; }
+  .leiste nav a { color: var(--leise); text-decoration: none; }
+  .leiste nav a:hover { color: var(--text); }
+  .leiste nav.sprachwahl { gap: .2rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 999px; padding: .2rem; }
+  .sprachwahl a { font-size: .8rem; font-weight: 600; letter-spacing: .06em; padding: .3rem .7rem; border-radius: 999px; }
+  html[data-sprache="en"] .sprachwahl a[data-lang="en"], html[data-sprache="de"] .sprachwahl a[data-lang="de"], html[data-sprache="es"] .sprachwahl a[data-lang="es"] { background: var(--bernstein); color: #1a1208; }
+  html[data-sprache] .sprache { display: none; }
+  html[data-sprache="en"] .sprache[lang="en"], html[data-sprache="de"] .sprache[lang="de"], html[data-sprache="es"] .sprache[lang="es"] { display: block; }
+
+  .held { display: grid; gap: 2.5rem; align-items: center; padding: 3.5rem 0 3rem; }
+  @media (min-width: 64rem) { .held { grid-template-columns: 1fr 1.2fr; gap: 3.5rem; padding: 6rem 0 5rem; } }
+  .held h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); margin: 0 0 1.25rem; }
+  .lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--mild); margin: 0 0 1.75rem; max-width: 34rem; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0 0 2.1rem; }
+  .chips li { font-size: .85rem; padding: .35rem .85rem; border: 1px solid var(--linie); border-radius: 999px; color: var(--creme); background: rgba(255,255,255,.03); }
+  .knopf { display: inline-flex; align-items: center; gap: .5rem; background: var(--bernstein); color: #1a1208; font-weight: 600; text-decoration: none; padding: .8rem 1.5rem; border-radius: 999px; box-shadow: 0 10px 30px -10px rgba(233,188,118,.55); transition: transform .15s, box-shadow .15s; }
+  .knopf:hover { transform: translateY(-1px); box-shadow: 0 14px 36px -10px rgba(233,188,118,.7); }
+  .held-bild { margin: 0; }
+  .held-bild img, .galerie img { display: block; width: 100%; height: auto; border: 1px solid rgba(255,255,255,.08); }
+  .held-bild img { border-radius: 1rem; box-shadow: 0 30px 80px -20px rgba(0,0,0,.85), 0 0 120px -30px rgba(233,188,118,.35); }
+
+  .block { padding: 4.5rem 0; border-top: 1px solid rgba(255,255,255,.05); }
+  .block h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 auto 2.25rem; text-align: center; max-width: 40rem; }
+  .text { max-width: var(--schmal); margin: 0 auto; font-size: 1.12rem; color: var(--mild); }
+  .text p { margin: 0 0 1.2rem; }
+  .text p + p { font-family: var(--serif); font-size: 1.3rem; line-height: 1.55; color: var(--creme); }
+
+  .karten { display: grid; gap: 1.1rem; max-width: 60rem; margin: 0 auto; }
+  @media (min-width: 44rem) { .karten { grid-template-columns: 1fr 1fr; } }
+  .karte { background: linear-gradient(180deg, var(--flaeche2), var(--flaeche)); border: 1px solid var(--linie); border-radius: 1rem; padding: 1.5rem; }
+  .karte h3, .zeile h3 { font-size: 1.18rem; margin: 1rem 0 .45rem; }
+  .karte p, .zeile p { margin: 0; color: #cdc4d8; font-size: .98rem; }
+  .icon { flex: none; width: 2.6rem; height: 2.6rem; padding: .55rem; border-radius: .75rem; background: rgba(233,188,118,.12); color: var(--bernstein); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .zeilen { display: grid; gap: 2rem 3rem; max-width: 60rem; margin: 3.5rem auto 0; }
+  @media (min-width: 44rem) { .zeilen { grid-template-columns: 1fr 1fr; } }
+  .ganz { white-space: nowrap; }
+  .zeile { display: flex; gap: 1rem; align-items: flex-start; }
+  .zeile h3 { margin-top: .2rem; }
+
+  .galerie { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+  .galerie figure { margin: 0; }
+  .galerie img { border-radius: .8rem; box-shadow: 0 20px 50px -25px rgba(0,0,0,.9); }
+  .galerie figcaption { font-size: .88rem; color: var(--leise); margin-top: .65rem; text-align: center; }
+
+  .vergleich { max-width: 56rem; margin: 0 auto; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 1rem; overflow: hidden; }
+  .vergleich table { width: 100%; border-collapse: collapse; font-size: .97rem; }
+  .vergleich th { text-align: left; font-size: .76rem; text-transform: uppercase; letter-spacing: .09em; color: var(--leise); font-weight: 600; padding: 1rem 1.4rem; background: rgba(255,255,255,.02); border-bottom: 1px solid var(--linie); }
+  .vergleich td { padding: 1rem 1.4rem; vertical-align: top; border-bottom: 1px solid rgba(255,255,255,.05); color: var(--mild); }
+  .vergleich tr:last-child td { border-bottom: 0; }
+  .vergleich td:first-child { width: 34%; color: var(--creme); }
+  .vergleich td strong { font-weight: 600; }
+  @media (max-width: 40rem) {
+    .vergleich thead { display: none; }
+    .vergleich table, .vergleich tbody, .vergleich tr, .vergleich td { display: block; width: 100%; }
+    .vergleich tr { padding: 1rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,.05); }
+    .vergleich tr:last-child { border-bottom: 0; }
+    .vergleich td, .vergleich td:first-child { padding: 0; border: 0; width: auto; }
+    .vergleich td:first-child { margin-bottom: .25rem; }
+  }
+
+  .ehrlich { max-width: var(--schmal); margin: 0 auto; background: var(--flaeche); border: 1px solid var(--linie); border-left: 3px solid var(--bernstein); border-radius: 1rem; padding: 1.4rem 1.75rem; }
+  .ehrlich ul { margin: 0; padding-left: 1.1rem; }
+  .ehrlich li { margin: .55rem 0; color: var(--mild); }
+  .schluss { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--creme); text-align: center; max-width: 46rem; margin: 4.5rem auto .5rem; line-height: 1.35; }
+  .schluss strong { font-weight: normal; }
+
+  .text-seite { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+  .text-seite h1 { font-size: 2.1rem; margin: .5rem 0 1rem; }
+  .text-seite h2 { font-size: 1.5rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--linie); }
+  .text-seite h3 { font-size: 1.15rem; margin-top: 1.75rem; }
+  .text-seite li { margin: .4rem 0; }
+  .stand { color: var(--leise); font-size: .92rem; }
   .sprachen { display: flex; gap: 1rem; font-size: .95rem; }
-  .kopf { display: flex; align-items: center; gap: 1rem; }
-  .kopf img { width: 72px; height: 72px; }
   .tabelle { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 1rem 0; }
-  th, td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid #3a3145; }
-  th { color: #f3e3c3; font-weight: 600; }
-  li { margin: .4rem 0; }
-  footer { margin-top: 3rem; color: #a99fb5; font-size: .9rem; }
-  .weiter { font-size: .95rem; }
-  td:first-child { width: 32%; }
+  .tabelle table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 1rem 0; }
+  .tabelle th, .tabelle td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--linie); }
+  .tabelle th { color: var(--creme); font-weight: 600; }
+
+  .fuss { border-top: 1px solid rgba(255,255,255,.06); padding: 2.5rem 0 3rem; color: var(--leise); font-size: .9rem; }
+  .fuss .innen { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+  .fuss .marke { font-size: 1.05rem; }
+  .fuss .marke img { width: 26px; height: 26px; }
+  .fuss nav { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
+  .fuss a { color: var(--leise); }
+  .fuss a:hover { color: var(--bernstein); }
 </style>
 </head>
 <body>
-<main>
+<header class="leiste"><div class="innen">
+<a class="marke" href="../"><img src="../ownhaven.png" alt="" width="32" height="32"><span>OwnHaven</span></a>
+<nav><a href="../privacy/">Privacy</a><a href="../security/">Security</a></nav>
+</div></header>
+<main class="text-seite">
 <nav class="sprachen"><a href="#en">English</a><a href="#de">Deutsch</a><a href="#es">Español</a></nav>
 <h1>OwnHaven — Privacy / Datenschutz / Privacidad</h1>
 <p class="stand">Version for the closed beta, checked against the program on 2026-12-16 (with “On this computer”).</p>
@@ -56,7 +141,10 @@
 <p><strong>Lo que sale y a dónde:</strong> ver la tabla de arriba. Lo esencial: cada respuesta va con tu mensaje y su llegada a la «mente» que elegiste (Anthropic, OpenAI o tu proveedor de API). En el cine y la música él solo recibe el título (y el artista), sin portada ni miniatura. El tiempo se consulta en Open-Meteo con el nombre de tu ciudad. Lo que la casa consulta por su cuenta (búsqueda en internet, lista de modelos, pintar, el tiempo) se apaga en <strong>Ajustes → Internet</strong>; «Sin internet, en lo posible» lo apaga todo de una vez. Cada servicio tiene sus propias condiciones de privacidad.</p>
 <p><strong>Tus derechos:</strong> Tus datos son tuyos. Puedes leerlos, respaldarlos y borrarlos: quien borra la carpeta de datos elimina todo lo que la casa guardó. Para los datos que ya se enviaron a un servicio rige la privacidad de ese servicio.</p>
 <p>Contacto: <a href="mailto:ownhaven@tutamail.com">ownhaven@tutamail.com</a></p>
-<footer>OwnHaven · <a href="mailto:ownhaven@tutamail.com">ownhaven@tutamail.com</a></footer>
 </main>
+<footer class="fuss"><div class="innen">
+<a class="marke" href="../"><img src="../ownhaven.png" alt="" width="26" height="26"><span>OwnHaven</span></a>
+<nav><a href="../privacy/">Privacy · Datenschutz · Privacidad</a><a href="../security/">Security FAQ</a><a href="mailto:ownhaven@tutamail.com">ownhaven@tutamail.com</a></nav>
+</div></footer>
 </body>
 </html>
